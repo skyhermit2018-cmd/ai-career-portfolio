@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="대학생을 위한 AI Career Portfolio — 역량, 프로젝트·활동, 자격증, 취업 준비를 한곳에서 정리하고 인쇄·PDF로 저장하는 개인 포트폴리오 웹앱">
+  <meta name="theme-color" content="#e9e2ff">
+  <title>AI Career Portfolio — 나의 커리어 포트폴리오</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%235b4bc4'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#10022;</span>
+        <div class="brand-text">
+          <p class="brand-kicker">AI CAREER PORTFOLIO</p>
+          <h1 class="brand-title">나의 커리어 포트폴리오</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="save-status" class="save-status" aria-live="polite">자동 저장 켜짐</span>
+        <button type="button" id="btn-reset" class="btn btn-soft btn-small">가상 데이터 초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <!-- 상단 요약 대시보드 -->
+    <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="dashboard-head">
+        <h2 id="dashboard-title" class="dashboard-title">한눈에 보는 요약</h2>
+        <p class="dashboard-sub">입력하는 대로 실시간으로 반영됩니다.</p>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card stat-lavender">
+          <h3 class="stat-label">역량</h3>
+          <p class="stat-value"><span id="stat-skills">0</span><span class="stat-unit">개</span></p>
+          <p class="stat-note" id="stat-skills-note">&mdash;</p>
+        </article>
+        <article class="stat-card stat-mint">
+          <h3 class="stat-label">프로젝트·활동</h3>
+          <p class="stat-value"><span id="stat-projects">0</span><span class="stat-unit">건</span></p>
+          <p class="stat-note" id="stat-projects-note">&mdash;</p>
+        </article>
+        <article class="stat-card stat-cream">
+          <h3 class="stat-label">자격증</h3>
+          <p class="stat-value"><span id="stat-certs">0</span><span class="stat-unit">개 취득</span></p>
+          <p class="stat-note" id="stat-certs-note">&mdash;</p>
+        </article>
+        <article class="stat-card stat-lavender">
+          <h3 class="stat-label">취업 준비 완료율</h3>
+          <p class="stat-value"><span id="stat-rate">0</span><span class="stat-unit">%</span></p>
+          <div class="progress progress-sm" id="dash-progress" role="progressbar" aria-label="취업 준비 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="dash-progress-fill"></span>
+          </div>
+          <p class="stat-note" id="stat-todos-note">&mdash;</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 탭 -->
+    <nav class="tabs" id="tabs" role="tablist" aria-label="포트폴리오 섹션">
+      <button type="button" class="tab" id="tab-profile" role="tab" aria-selected="true" aria-controls="view-profile" data-view="profile" tabindex="0">프로필</button>
+      <button type="button" class="tab" id="tab-skills" role="tab" aria-selected="false" aria-controls="view-skills" data-view="skills" tabindex="-1">역량</button>
+      <button type="button" class="tab" id="tab-projects" role="tab" aria-selected="false" aria-controls="view-projects" data-view="projects" tabindex="-1">프로젝트·활동</button>
+      <button type="button" class="tab" id="tab-certs" role="tab" aria-selected="false" aria-controls="view-certs" data-view="certs" tabindex="-1">자격증</button>
+      <button type="button" class="tab" id="tab-todos" role="tab" aria-selected="false" aria-controls="view-todos" data-view="todos" tabindex="-1">취업 준비</button>
+      <button type="button" class="tab tab-preview" id="tab-preview" role="tab" aria-selected="false" aria-controls="view-preview" data-view="preview" tabindex="-1">미리보기</button>
+    </nav>
+
+    <!-- 프로필 -->
+    <section class="view" id="view-profile" role="tabpanel" aria-labelledby="tab-profile">
+      <form class="panel-card entry-form" id="profile-form" novalidate>
+        <div class="entry-form-head">
+          <div>
+            <h2 class="section-title">프로필</h2>
+            <p class="section-desc">포트폴리오 첫머리에 소개될 기본 정보입니다. 교육용 가상 정보이니 자유롭게 바꿔 보세요.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="profile-name">이름</label>
+            <input type="text" id="profile-name" name="name" maxlength="30" autocomplete="off" placeholder="예: 김하늘" required>
+          </div>
+          <div class="field">
+            <label for="profile-role">관심 직무</label>
+            <input type="text" id="profile-role" name="targetRole" maxlength="60" autocomplete="off" placeholder="예: AI 서비스 기획 · 데이터 분석" required>
+          </div>
+          <div class="field field-wide">
+            <label for="profile-intro">자기소개</label>
+            <textarea id="profile-intro" name="intro" rows="4" maxlength="500" placeholder="목표와 강점, 지금까지의 경험을 3~4문장으로 적어 보세요."></textarea>
+            <p class="field-hint"><span id="profile-intro-count">0 / 500자</span></p>
+          </div>
+        </div>
+        <p class="form-error" id="profile-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="profile-submit">프로필 저장</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 역량 -->
+    <section class="view" id="view-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+      <form class="panel-card entry-form" id="skill-form" novalidate>
+        <div class="entry-form-head">
+          <div>
+            <h2 class="section-title" id="skill-form-title">새 역량 추가</h2>
+            <p class="section-desc">배우고 있는 역량과 지금의 숙련도, 다음 학습 목표를 함께 적어 두세요.</p>
+          </div>
+          <span class="edit-chip" id="skill-edit-chip" hidden>수정 중</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="skill-name">역량명</label>
+            <input type="text" id="skill-name" maxlength="40" autocomplete="off" placeholder="예: Python 데이터 분석" required>
+          </div>
+          <div class="field">
+            <label for="skill-level">숙련도</label>
+            <select id="skill-level">
+              <option value="입문">입문 — 기초 개념을 배우는 단계</option>
+              <option value="중급">중급 — 혼자 결과물을 만들 수 있는 단계</option>
+              <option value="고급">고급 — 다른 사람에게 설명하고 적용할 수 있는 단계</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="skill-goal">학습 목표 <span class="label-optional">(선택)</span></label>
+            <input type="text" id="skill-goal" maxlength="120" autocomplete="off" placeholder="예: pandas로 공공데이터를 시각화하는 미니 프로젝트 완성하기">
+          </div>
+        </div>
+        <p class="form-error" id="skill-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="skill-submit">역량 추가</button>
+          <button type="button" class="btn btn-soft" id="skill-cancel" hidden>취소</button>
+        </div>
+      </form>
+
+      <section class="panel-card list-card" aria-labelledby="skill-list-title">
+        <div class="list-head">
+          <h2 class="section-title" id="skill-list-title">등록된 역량</h2>
+          <span class="count-badge" id="skill-count">전체 0개</span>
+        </div>
+        <ul class="item-list" id="skill-list"></ul>
+      </section>
+    </section>
+
+    <!-- 프로젝트·활동 -->
+    <section class="view" id="view-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+      <form class="panel-card entry-form" id="project-form" novalidate>
+        <div class="entry-form-head">
+          <div>
+            <h2 class="section-title" id="project-form-title">새 프로젝트·활동 추가</h2>
+            <p class="section-desc">수업 프로젝트, 동아리, 공모전, 아르바이트처럼 경험을 ‘성과’ 중심으로 기록해 보세요.</p>
+          </div>
+          <span class="edit-chip" id="project-edit-chip" hidden>수정 중</span>
+        </div>
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="project-title">제목</label>
+            <input type="text" id="project-title" maxlength="80" autocomplete="off" placeholder="예: 교내 도서관 좌석 혼잡도 분석" required>
+          </div>
+          <div class="field">
+            <label for="project-period">기간 <span class="label-optional">(선택)</span></label>
+            <input type="text" id="project-period" maxlength="40" autocomplete="off" placeholder="예: 2026.03 ~ 2026.06">
+          </div>
+          <div class="field">
+            <label for="project-role">맡은 역할 <span class="label-optional">(선택)</span></label>
+            <input type="text" id="project-role" maxlength="60" autocomplete="off" placeholder="예: 데이터 분석 · 팀장(4인)">
+          </div>
+          <div class="field field-wide">
+            <label for="project-achievement">성과</label>
+            <textarea id="project-achievement" rows="3" maxlength="500" placeholder="무엇을 했고 어떤 결과를 냈는지 숫자와 함께 적으면 좋아요. 예: 로그 3만 건 분석, 학술제 우수상"></textarea>
+          </div>
+        </div>
+        <p class="form-error" id="project-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="project-submit">프로젝트·활동 추가</button>
+          <button type="button" class="btn btn-soft" id="project-cancel" hidden>취소</button>
+        </div>
+      </form>
+
+      <section class="panel-card list-card" aria-labelledby="project-list-title">
+        <div class="list-head">
+          <h2 class="section-title" id="project-list-title">프로젝트·활동 목록</h2>
+          <span class="count-badge" id="project-count" aria-live="polite">전체 0건</span>
+        </div>
+        <div class="filter-bar filter-bar-single">
+          <div class="field">
+            <label for="project-search">키워드 검색</label>
+            <input type="search" id="project-search" enterkeyhint="search" autocomplete="off" placeholder="제목·기간·역할·성과에서 검색 (예: 데이터, 해커톤)">
+          </div>
+        </div>
+        <ul class="item-list" id="project-list"></ul>
+      </section>
+    </section>
+
+    <!-- 자격증 -->
+    <section class="view" id="view-certs" role="tabpanel" aria-labelledby="tab-certs" hidden>
+      <form class="panel-card entry-form" id="cert-form" novalidate>
+        <div class="entry-form-head">
+          <div>
+            <h2 class="section-title" id="cert-form-title">새 자격증 추가</h2>
+            <p class="section-desc">취득한 자격증뿐 아니라 준비 중인 자격증까지 함께 관리해 보세요.</p>
+          </div>
+          <span class="edit-chip" id="cert-edit-chip" hidden>수정 중</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cert-name">자격증 명칭</label>
+            <input type="text" id="cert-name" maxlength="60" autocomplete="off" placeholder="예: SQLD (SQL 개발자)" required>
+          </div>
+          <div class="field">
+            <label for="cert-status">준비 상태</label>
+            <select id="cert-status">
+              <option value="준비 중">준비 중</option>
+              <option value="응시 예정">응시 예정</option>
+              <option value="취득 완료">취득 완료</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cert-date">취득일 <span class="label-optional">(취득 완료일 때 입력)</span></label>
+            <input type="date" id="cert-date" disabled>
+            <p class="field-hint" id="cert-date-hint">상태를 ‘취득 완료’로 바꾸면 날짜를 입력할 수 있어요.</p>
+          </div>
+        </div>
+        <p class="form-error" id="cert-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="cert-submit">자격증 추가</button>
+          <button type="button" class="btn btn-soft" id="cert-cancel" hidden>취소</button>
+        </div>
+      </form>
+
+      <section class="panel-card list-card" aria-labelledby="cert-list-title">
+        <div class="list-head">
+          <h2 class="section-title" id="cert-list-title">자격증 목록</h2>
+          <span class="count-badge" id="cert-count" aria-live="polite">전체 0건</span>
+        </div>
+        <div class="filter-bar">
+          <div class="field">
+            <label for="cert-search">키워드 검색</label>
+            <input type="search" id="cert-search" enterkeyhint="search" autocomplete="off" placeholder="자격증 이름으로 검색 (예: 정보처리)">
+          </div>
+          <div class="field">
+            <label for="cert-status-filter">상태 필터</label>
+            <select id="cert-status-filter">
+              <option value="전체">전체 상태</option>
+              <option value="준비 중">준비 중</option>
+              <option value="응시 예정">응시 예정</option>
+              <option value="취득 완료">취득 완료</option>
+            </select>
+          </div>
+        </div>
+        <ul class="item-list" id="cert-list"></ul>
+      </section>
+    </section>
+
+    <!-- 취업 준비 -->
+    <section class="view" id="view-todos" role="tabpanel" aria-labelledby="tab-todos" hidden>
+      <section class="panel-card todo-summary-card" aria-labelledby="todo-summary-title">
+        <div class="todo-summary-top">
+          <div>
+            <h2 class="section-title" id="todo-summary-title">취업 준비 완료율</h2>
+            <p class="section-desc" id="todo-count-text">0개 중 0개 완료</p>
+          </div>
+          <p class="todo-rate"><span id="todo-rate">0</span><span class="todo-rate-unit">%</span></p>
+        </div>
+        <div class="progress progress-lg" id="todo-progress" role="progressbar" aria-label="취업 준비 완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress-fill" id="todo-progress-fill"></span>
+        </div>
+      </section>
+
+      <form class="panel-card entry-form" id="todo-form" novalidate>
+        <div class="entry-form-head">
+          <div>
+            <h2 class="section-title" id="todo-form-title">새 할 일 추가</h2>
+            <p class="section-desc">자격증 접수, 포트폴리오 정리, 모의면접처럼 기한이 있는 준비를 적어 두세요.</p>
+          </div>
+          <span class="edit-chip" id="todo-edit-chip" hidden>수정 중</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="todo-title">할 일</label>
+            <input type="text" id="todo-title" maxlength="80" autocomplete="off" placeholder="예: 정보처리기사 필기 원서접수 일정 확인" required>
+          </div>
+          <div class="field">
+            <label for="todo-due">기한 <span class="label-optional">(선택)</span></label>
+            <input type="date" id="todo-due">
+          </div>
+        </div>
+        <p class="form-error" id="todo-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="todo-submit">할 일 추가</button>
+          <button type="button" class="btn btn-soft" id="todo-cancel" hidden>취소</button>
+        </div>
+      </form>
+
+      <section class="panel-card list-card" aria-labelledby="todo-list-title">
+        <div class="list-head">
+          <h2 class="section-title" id="todo-list-title">취업 준비 목록</h2>
+          <span class="count-badge" id="todo-count">전체 0개</span>
+        </div>
+        <ul class="item-list" id="todo-list"></ul>
+      </section>
+    </section>
+
+    <!-- 미리보기 & 인쇄 -->
+    <section class="view view-preview" id="view-preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
+      <div class="preview-toolbar no-print">
+        <div class="preview-toolbar-text">
+          <h2 class="section-title">포트폴리오 미리보기</h2>
+          <p class="section-desc">입력한 내용이 이력서 형태로 정리되었습니다. 인쇄하거나 PDF로 저장해 제출·공유에 활용해 보세요.</p>
+        </div>
+        <div class="preview-actions">
+          <button type="button" id="btn-print" class="btn btn-primary">인쇄 / PDF로 저장</button>
+          <button type="button" class="btn btn-soft" data-goto="profile">내용 수정하기</button>
+        </div>
+      </div>
+
+      <aside class="print-guide no-print" aria-labelledby="print-guide-title">
+        <h3 class="print-guide-title" id="print-guide-title">PDF로 저장하는 방법</h3>
+        <ul class="print-guide-list">
+          <li><strong>Chrome · Edge</strong> — 인쇄 창에서 대상(프린터)을 <em>‘PDF로 저장’</em>으로 고르고 <em>저장</em>을 누릅니다.</li>
+          <li><strong>Safari (Mac)</strong> — 인쇄 창 왼쪽 아래 <em>PDF</em> 메뉴에서 <em>‘PDF로 저장…’</em>을 선택합니다.</li>
+          <li><strong>단축키</strong> — Windows <kbd>Ctrl</kbd> + <kbd>P</kbd>, Mac <kbd>⌘</kbd> + <kbd>P</kbd>. 어느 화면에서 눌러도 이 미리보기가 인쇄됩니다.</li>
+          <li>인쇄 대화상자의 <em>머리글과 바닥글</em>은 필요 없으면 해제하고, <em>배경 그래픽</em>은 켜 두면 색상 배지까지 그대로 나옵니다.</li>
+        </ul>
+      </aside>
+
+      <div id="resume-root" class="resume-sheet"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>이 포트폴리오의 모든 내용은 이 브라우저의 LocalStorage(<code>ai_career_portfolio_v1</code>)에만 저장되며 외부로 전송되지 않습니다. 실제 개인정보 대신 교육용 가상 데이터를 사용하세요.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript-note">이 앱은 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜고 다시 열어 주세요.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
